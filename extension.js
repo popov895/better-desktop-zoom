@@ -317,6 +317,8 @@ export default class extends Extension {
             return;
         }
 
+        this._ensureMagViewFills();
+
         // jump the zoom to whichever monitor the pointer is on...
         const monitorIndex = global.display.get_current_monitor();
         if (monitorIndex >= 0 && monitorIndex !== this._activeMonitorIndex) {
@@ -324,6 +326,23 @@ export default class extends Extension {
         }
         // ...and keep the region of interest within that monitor
         this._updateConfinedROI(animate);
+    }
+
+    // Work around a GNOME Shell bug: the zoom region's content group has no
+    // size of its own, so its St.Bin parent gives it its preferred width,
+    // which comes from the backdrop (sized to monitor 0) and the right edge
+    // of the scaled clone. When the viewport is wider than monitor 0, e.g. a
+    // widescreen next to a smaller laptop panel, the group is narrower than
+    // the view and centred in it, leaving the sides unmagnified, and it
+    // jumps to full width whenever the clone reaches the right edge. Let it
+    // expand to fill the view. The shell recreates the group every time the
+    // magnifier is turned on, so this is checked on every update.
+    _ensureMagViewFills() {
+        const group = this._getZoomRegion()?._magView?.get_child();
+        if (group && !(group.x_expand && group.y_expand)) {
+            group.x_expand = true;
+            group.y_expand = true;
+        }
     }
 
     _getZoomRegion() {
