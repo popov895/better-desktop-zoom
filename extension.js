@@ -50,8 +50,13 @@ export default class extends Extension {
             return this._handleGlobalStageScrollEvent(event);
         }, this);
 
+        // Chain to whatever handled workspace scrolling before us (another
+        // extension may have overridden it too) and put exactly that back in
+        // disable().
+        this._hadOwnHandleWorkspaceScroll = Object.hasOwn(Main.wm, `handleWorkspaceScroll`);
+        this._originalHandleWorkspaceScroll = Main.wm.handleWorkspaceScroll;
         Main.wm.handleWorkspaceScroll = (event) => {
-            return this._handleGlobalStageScrollEvent(event) || Object.getPrototypeOf(Main.wm).handleWorkspaceScroll.call(Main.wm, event);
+            return this._handleGlobalStageScrollEvent(event) || this._originalHandleWorkspaceScroll.call(Main.wm, event);
         };
 
         // Keep the per-monitor confinement in sync with both the magnifier
@@ -87,7 +92,15 @@ export default class extends Extension {
 
         Main.layoutManager.disconnectObject(this);
 
-        Main.wm.handleWorkspaceScroll = Object.getPrototypeOf(Main.wm).handleWorkspaceScroll;
+        // Assigning the prototype's method back would leave a stale own
+        // property on Main.wm; remove ours instead unless one was there.
+        if (this._hadOwnHandleWorkspaceScroll) {
+            Main.wm.handleWorkspaceScroll = this._originalHandleWorkspaceScroll;
+        } else {
+            delete Main.wm.handleWorkspaceScroll;
+        }
+        delete this._originalHandleWorkspaceScroll;
+        delete this._hadOwnHandleWorkspaceScroll;
 
         global.stage.disconnectObject(this);
 
