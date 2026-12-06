@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-24 21:14+0300\n"
+"POT-Creation-Date: 2026-12-06 17:50+0100\n"
 "PO-Revision-Date: 2024-08-22 14:18+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -35,31 +35,39 @@ msgstr "Вимкнено"
 msgid "Zoom factor"
 msgstr "Коефіцієнт масштабування"
 
-#: prefs.js:131
+#: prefs.js:142
+msgid "Zoom only the monitor where the cursor is, instead of all monitors"
+msgstr "Масштабувати лише монітор, на якому знаходиться курсор, а не всі монітори"
+
+#: prefs.js:143
+msgid "Confine zoom to active monitor"
+msgstr "Обмежити масштабування активним монітором"
+
+#: prefs.js:148
 msgctxt "General options"
 msgid "General"
 msgstr "Загальне"
 
-#: prefs.js:147
+#: prefs.js:165
 msgid "Use scroll gesture to zoom desktop"
 msgstr "Масштабувати робочий стіл прокручуванням"
 
-#: prefs.js:168
+#: prefs.js:186
 msgid "Modifier keys for scroll gesture"
 msgstr "Клавіші-модифікатори для прокручування"
 
-#: prefs.js:173
+#: prefs.js:191
 msgid "Scroll To Zoom"
 msgstr "Прокручування для масштабування"
 
-#: prefs.js:180
+#: prefs.js:198
 msgid "Keyboard Shortcuts"
 msgstr "Поєднання клавіш"
 
-#: prefs.js:183
+#: prefs.js:201
 msgid "Zoom in"
 msgstr "Збільшити"
 
-#: prefs.js:188
+#: prefs.js:206
 msgid "Zoom out"
 msgstr "Зменшити"

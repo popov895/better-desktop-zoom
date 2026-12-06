@@ -1,0 +1,6 @@
+/* When the magnifier is confined to a single monitor the zoom region is no
+ * longer full-screen, so the shell theme draws a 2px accent-coloured border
+ * around it. Remove that border. */
+.magnifier-zoom-region {
+    border-width: 0;
+}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-10-24 21:14+0300\n"
+"POT-Creation-Date: 2026-12-06 17:50+0100\n"
 "PO-Revision-Date: 2024-09-01 12:16+0100\n"
 "Last-Translator: Albano Battistella <albanobattistella@gmail.com>\n"
 "Language-Team: Italian <LL@li.org>\n"
@@ -34,31 +34,39 @@ msgstr "Disabilitata"
 msgid "Zoom factor"
 msgstr "Fattore di zoom"
 
-#: prefs.js:131
+#: prefs.js:142
+msgid "Zoom only the monitor where the cursor is, instead of all monitors"
+msgstr "Ingrandisci solo il monitor in cui si trova il cursore, invece di tutti i monitor"
+
+#: prefs.js:143
+msgid "Confine zoom to active monitor"
+msgstr "Limita lo zoom al monitor attivo"
+
+#: prefs.js:148
 msgctxt "General options"
 msgid "General"
 msgstr "Generale"
 
-#: prefs.js:147
+#: prefs.js:165
 msgid "Use scroll gesture to zoom desktop"
 msgstr ""
 
-#: prefs.js:168
+#: prefs.js:186
 msgid "Modifier keys for scroll gesture"
 msgstr ""
 
-#: prefs.js:173
+#: prefs.js:191
 msgid "Scroll To Zoom"
 msgstr ""
 
-#: prefs.js:180
+#: prefs.js:198
 msgid "Keyboard Shortcuts"
 msgstr "Scorciatoie da tastiera"
 
-#: prefs.js:183
+#: prefs.js:201
 msgid "Zoom in"
 msgstr "Zoom avanti"
 
-#: prefs.js:188
+#: prefs.js:206
 msgid "Zoom out"
 msgstr "Zoom indietro"
