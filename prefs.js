@@ -127,10 +127,28 @@ export default class extends ExtensionPreferences {
         });
         zoomFactorRow.add_suffix(zoomFactorSpinBox);
 
+        const confineToActiveMonitorSwitch = new Gtk.Switch({
+            valign: Gtk.Align.CENTER,
+        });
+        window._preferences.bind_property(
+            `confineToActiveMonitor`,
+            confineToActiveMonitorSwitch,
+            `active`,
+            GObject.BindingFlags.BIDIRECTIONAL | GObject.BindingFlags.SYNC_CREATE
+        );
+
+        const confineToActiveMonitorRow = new Adw.ActionRow({
+            activatable_widget: confineToActiveMonitorSwitch,
+            subtitle: _(`Zoom only the monitor where the cursor is, instead of all monitors`),
+            title: _(`Confine zoom to active monitor`),
+        });
+        confineToActiveMonitorRow.add_suffix(confineToActiveMonitorSwitch);
+
         const generalGroup = new Adw.PreferencesGroup({
             title: _(`General`, `General options`),
         });
         generalGroup.add(zoomFactorRow);
+        generalGroup.add(confineToActiveMonitorRow);
 
         const scrollToZoomSwitch = new Gtk.Switch({
             valign: Gtk.Align.CENTER,

@@ -13,6 +13,9 @@
         <key name="scroll-to-zoom" type="b">
             <default>false</default>
         </key>
+        <key name="confine-to-active-monitor" type="b">
+            <default>true</default>
+        </key>
         <key name="scroll-to-zoom-modifier-keys" enum="org.gnome.shell.extensions.better-desktop-zoom.ScrollToZoomModifierKeys">
             <default>"super+ctrl"</default>
         </key>
